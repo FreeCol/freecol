@@ -60,3 +60,12 @@
 
 - **Focus:** Linking high-level requirements to low-level artifacts.
 - **Example in FreeCol:** We trace the requirement "Units should retreat when morale is low" -> to the Design Document -> to the specific method `Unit.hasHighMorale()`. This ensures that every line of code written serves a specific game design goal.
+- ### B1. Starting Impact Set (SIS)
+
+To implement the CR (Combat Casualty Calculation with Morale and Support Unit Modifiers), the following core source files must be directly modified:
+
+| File Path | Description of Modification |
+| :--- | :--- |
+| `src/net/sf/freecol/common/model/Unit.java` | **Add Morale Attribute:** Need to add a new integer field `morale` to represent the unit's current morale level, along with its getter and setter methods. <br> **Add Support Calculation:** Add a method (e.g., `getSupportBonus()`) to calculate the morale bonus from adjacent friendly units. |
+| `src/net/sf/freecol/server/model/Combat.java` | **Update Combat Formula:** Modify the core damage calculation logic. The final attack/defense strength must now be multiplied by a morale factor (e.g., `strength * (morale / 100.0)`). |
+| `src/net/sf/freecol/common/model/FreeColGameObject.java` | **Update Serialization:** Ensure the new `morale` attribute is properly handled during the save/load process (XML serialization) so that game states are preserved correctly. |
