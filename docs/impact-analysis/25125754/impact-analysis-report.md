@@ -70,4 +70,4 @@ To implement the CR (Combat Casualty Calculation with Morale and Support Unit Mo
 | `src/net/sf/freecol/server/model/Combat.java` | **Update Combat Formula:** Modify the core damage calculation logic. The final attack/defense strength must now be multiplied by a morale factor (e.g., `strength * (morale / 100.0)`). |
 | `src/net/sf/freecol/common/model/FreeColGameObject.java` | **Update Serialization:** Ensure the new `morale` attribute is properly handled during the save/load process (XML serialization) so that game states are preserved correctly. |
 <img width="582" height="252" alt="depancedrawio" src="https://github.com/user-attachments/assets/96bfa743-bbd8-406c-8e96-0be92aef9cc1" />
-<img width="581" height="365" alt="{3823351D-5772-4AD6-8790-BD4E032DE581}" src="https://github.com/user-attachments/assets/11b63658-002b-4a88-a189-0ba557110dab" />
+
