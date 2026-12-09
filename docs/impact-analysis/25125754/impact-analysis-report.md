@@ -70,4 +70,22 @@ To implement the CR (Combat Casualty Calculation with Morale and Support Unit Mo
 | `src/net/sf/freecol/server/model/Combat.java` | **Update Combat Formula:** Modify the core damage calculation logic. The final attack/defense strength must now be multiplied by a morale factor (e.g., `strength * (morale / 100.0)`). |
 | `src/net/sf/freecol/common/model/FreeColGameObject.java` | **Update Serialization:** Ensure the new `morale` attribute is properly handled during the save/load process (XML serialization) so that game states are preserved correctly. |
 <img width="582" height="252" alt="depancedrawio" src="https://github.com/user-attachments/assets/96bfa743-bbd8-406c-8e96-0be92aef9cc1" />
+### B3. Modification Plan & Testing Strategy
 
+Based on the impact analysis, the following modification plan is proposed:
+
+#### 1. Implementation Steps
+1.  **Modify `Unit.java`**:
+    *   Add a private integer field `morale` (default value: 100).
+    *   Implement `getMorale()` and `setMorale(int morale)` methods.
+    *   Add a helper method `calculateSupportBonus()` to check adjacent units.
+2.  **Modify `Combat.java`**:
+    *   Locate the damage calculation method (e.g., `getDamage()`).
+    *   Update the formula: `finalDamage = baseDamage * (attacker.getMorale() / 100.0)`.
+3.  **Update UI (Optional)**:
+    *   Modify `UnitLabel.java` to display a morale icon if morale < 50.
+
+#### 2. Testing Strategy
+*   **Unit Testing**: Write a JUnit test to verify that `Unit.getMorale()` returns the correct value.
+*   **Integration Testing**: Simulate a combat scenario where a unit with 50% morale attacks a defender, and verify the damage is halved.
+*   **Regression Testing**: Ensure that existing combat scenarios (without morale modifiers) still work as expected.
